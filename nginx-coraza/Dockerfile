@@ -1,6 +1,6 @@
 
 # CUSTOMIZATION INSTRUCTIONS:
-# - Override `/config/nginx/nginx.conf` with your own.
+# - Override `/config/nginx/nginx-custom.conf` with your own. Defined environment variables are substituted.
 # - Add custom Coraza and fail2ban configs, if you like.
 # - Override /start.sh, if you want to run fail2ban in the same container.
 # - Download official GeoIP2 from MaxMind using your license key. Example:
@@ -92,12 +92,15 @@ COPY --from=geoip2-builder \
 COPY start.sh /start.sh
 
 # Configuration.
-COPY nginx-example.conf /config/nginx/nginx.conf
+COPY nginx-example.conf /config/nginx/nginx-custom.conf
 # COPY coraza/config.d/* /opt/coraza/config.d
 # COPY coraza/rules.d/* /opt/coraza/rules.d
 
 # TODO: fail2ban
 # COPY fail2ban/* /etc/fail2ban-custom
+
+RUN touch /config/nginx/nginx.conf && \
+    chown 101:root /config/nginx/nginx.conf
 
 # Download free GeoLite2 from unofficial source
 RUN unset SSL_CERT_FILE && \
