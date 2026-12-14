@@ -80,6 +80,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # procps \
 
 # Install compiled GeoIP2 module
+# TODO: check also https://github.com/corazawaf/coraza-geoip
 COPY --from=geoip2-builder \
     /output/ngx_http_geoip2_module.so \
     /usr/lib/nginx/modules/ngx_http_geoip2_module.so
