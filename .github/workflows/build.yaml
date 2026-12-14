@@ -10,7 +10,7 @@ on:
       - autoheal-*
       - cypress-*
       - dummy-*
-      - minio-*
+      # - minio-*
       - nginx-coraza-*
       - runner-*
       - tools-*
@@ -75,16 +75,16 @@ jobs:
           push: true
           tags: ghcr.io/taitounited/dummy:${{ env.VERSION }}
 
-      - name: Build minio
-        uses: docker/build-push-action@v2
-        if: ${{ env.NAME == 'minio' || env.NAME == '' }}
-        with:
-          builder: ${{ steps.buildx.outputs.name }}
-          context: ./minio
-          file: ./minio/Dockerfile
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ghcr.io/taitounited/minio:${{ env.VERSION }}
+      # - name: Build minio
+      #   uses: docker/build-push-action@v2
+      #   if: ${{ env.NAME == 'minio' || env.NAME == '' }}
+      #   with:
+      #     builder: ${{ steps.buildx.outputs.name }}
+      #     context: ./minio
+      #     file: ./minio/Dockerfile
+      #     platforms: linux/amd64,linux/arm64
+      #     push: true
+      #     tags: ghcr.io/taitounited/minio:${{ env.VERSION }}
 
       - name: Build nginx-coraza
         uses: docker/build-push-action@v2
