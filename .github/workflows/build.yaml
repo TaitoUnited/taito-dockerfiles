@@ -30,8 +30,8 @@ jobs:
 
           # Support for git tags e.g. 'cypress-8.3.0'
           if [ ${GITHUB_REF} != ${TAG} ]; then
-            echo "NAME=${TAG%-*}" >> $GITHUB_ENV
-            echo "VERSION=${TAG#*-}" >> $GITHUB_ENV
+            echo "NAME=${TAG%-*}" >> "$GITHUB_ENV"
+            echo "VERSION=${TAG##*-}" >> "$GITHUB_ENV"          
           fi
 
       - name: Checkout
