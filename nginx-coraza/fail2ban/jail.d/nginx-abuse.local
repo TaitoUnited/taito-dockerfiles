@@ -1,0 +1,17 @@
+[nginx-abuse]
+
+enabled  = true
+filter   = nginx-abuse
+logpath  = /var/log/nginx/access.log
+backend  = polling
+
+port     = 8080
+protocol = tcp
+
+findtime = 60
+maxretry = 10
+bantime  = 3600
+
+banaction = iptables-multiport
+action   = %(action_)s
+# chain = INPUT

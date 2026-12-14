@@ -1,0 +1,7 @@
+[DEFAULT]
+bantime = 3600
+findtime = 60
+maxretry = 10
+
+[nginx-abuse]
+enabled = true
